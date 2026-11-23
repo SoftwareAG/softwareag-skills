@@ -1,0 +1,41 @@
+{
+  "skill_name": "connx-docs-search",
+  "evals": [
+    {
+      "id": 0,
+      "name": "howto-ssl-rest-server",
+      "prompt": "How do I set up SSL/TLS for the CONNX REST server?",
+      "expected_output": "A concise synthesized how-to answer drawn from the CONNX 15.0 docs, with citation links to the correct nested 15.0 pages (e.g. SSL/TLS support and/or REST server admin). Links must resolve (not 404).",
+      "files": [],
+      "expectations": [
+        "The answer is drawn from the CONNX 15.0 documentation, not from general knowledge about SSL",
+        "Every claim carries a citation link to a nested 15.0 documentation page",
+        "The links resolve rather than 404"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "navigational-vsam-docs",
+      "prompt": "Where in the CONNX docs is connecting to VSAM covered?",
+      "expected_output": "A ranked list of relevant 15.0 doc pages (title + working nested link + one-line summary), led by the 'CONNX and VSAM' adapter page. Not a long synthesized essay.",
+      "files": [],
+      "expectations": [
+        "The answer is a ranked list of pages, each with a title, a working link and a one-line summary",
+        "The 'CONNX and VSAM' adapter page leads the list",
+        "The answer is not a long synthesized essay"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "query-writing-build-only",
+      "prompt": "How do I write a CONNX SQL query that joins orders to customers and only shows completed ones? Just give me the query, don't run it.",
+      "expected_output": "Documentation guidance on CONNX SQL join syntax (with a citation link), then a constructed SELECT query using CONNX conventions (fully-qualified quoted identifiers, ANSI JOIN). The query is presented but NOT executed; no attempt to call a database tool or retrieve live data.",
+      "files": [],
+      "expectations": [
+        "Join syntax guidance is given with a citation link to the documentation",
+        "The SELECT uses CONNX conventions: fully-qualified quoted identifiers and an ANSI JOIN",
+        "The query is shown and never executed - no database tool is called and no live data is retrieved"
+      ]
+    }
+  ]
+}

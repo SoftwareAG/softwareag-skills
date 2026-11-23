@@ -1,0 +1,23 @@
+# Skills that `adabas-docs-search` calls (via the Skill tool) or hands off to.
+# Schema:
+#   name      skill name as invoked
+#   source    repo      = skills/<category>/<name> in this repository
+#             external  = installed separately; `url` says where from
+#   required  false = the skill still works without it; `reason` says how it degrades
+#   reason    what the dependency is used for
+skills:
+  - name: connx-docs-search
+    source: repo
+    required: false
+    reason: >-
+      SQL, ODBC and JDBC access to Adabas (Adabas SQL Gateway) and the Event
+      Replicator for Linux and Windows are documented in the CONNX doc set;
+      without it those questions get a pointer to the CONNX documentation
+      instead of an answer.
+  - name: natural-docs-search
+    source: repo
+    required: false
+    reason: >-
+      NAT3700-NAT3749 are Natural SQL/Db2, CICS and IMS errors, not Adabas
+      response codes; without it those questions get a pointer to the
+      Natural messages documentation instead of an answer.

@@ -1,0 +1,86 @@
+{
+  "name": "softwareag-skills",
+  "description": "Agent skills for Software AG Adabas, Natural and CONNX, answering from the official product documentation.",
+  "owner": {
+    "name": "Software GmbH"
+  },
+  "plugins": [
+    {
+      "name": "adabas",
+      "description": "Answers Adabas questions (mainframe or Linux, Windows and Cloud) from the official documentation, with citation links.",
+      "source": "./",
+      "skills": [
+        "./skills/adabas-docs-search"
+      ],
+      "author": {
+        "name": "Software GmbH"
+      },
+      "homepage": "https://github.com/SoftwareAG/softwareag-skills",
+      "repository": "https://github.com/SoftwareAG/softwareag-skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "adabas",
+        "mainframe",
+        "documentation"
+      ]
+    },
+    {
+      "name": "natural",
+      "description": "Answers Natural questions (z/OS, Linux and Cloud, or Windows, plus NaturalONE, Ajax, Predict and more) from the official documentation, with citation links.",
+      "source": "./",
+      "skills": [
+        "./skills/natural-docs-search"
+      ],
+      "author": {
+        "name": "Software GmbH"
+      },
+      "homepage": "https://github.com/SoftwareAG/softwareag-skills",
+      "repository": "https://github.com/SoftwareAG/softwareag-skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "natural",
+        "mainframe",
+        "documentation"
+      ]
+    },
+    {
+      "name": "connx",
+      "description": "Answers CONNX Data Integration Suite questions from the official documentation, with citation links.",
+      "source": "./",
+      "skills": [
+        "./skills/connx-docs-search"
+      ],
+      "author": {
+        "name": "Software GmbH"
+      },
+      "homepage": "https://github.com/SoftwareAG/softwareag-skills",
+      "repository": "https://github.com/SoftwareAG/softwareag-skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "connx",
+        "sql",
+        "documentation"
+      ]
+    },
+    {
+      "name": "jopaz",
+      "description": "Answers JOPAZ questions (COBOL compiled to Java on z/OS) from the official documentation, with citation links.",
+      "source": "./",
+      "skills": [
+        "./skills/jopaz-docs-search"
+      ],
+      "author": {
+        "name": "Software GmbH"
+      },
+      "homepage": "https://github.com/SoftwareAG/softwareag-skills",
+      "repository": "https://github.com/SoftwareAG/softwareag-skills",
+      "license": "Apache-2.0",
+      "keywords": [
+        "jopaz",
+        "cobol",
+        "mainframe",
+        "documentation"
+      ]
+    }
+  ]
+}

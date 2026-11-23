@@ -1,0 +1,22 @@
+# Skills that `natural-docs-search` calls (via the Skill tool) or hands off to.
+# Schema:
+#   name      skill name as invoked
+#   source    repo      = skills/<category>/<name> in this repository
+#             external  = installed separately; `url` says where from
+#   required  false = the skill still works without it; `reason` says how it degrades
+#   reason    what the dependency is used for
+skills:
+  - name: adabas-docs-search
+    source: repo
+    required: false
+    reason: >-
+      Adabas administration and the Adabas response codes behind NAT3nnn
+      messages are documented in the Adabas doc sets; without it those
+      questions get a pointer to the Adabas documentation instead of an answer.
+  - name: connx-docs-search
+    source: repo
+    required: false
+    reason: >-
+      Adabas SQL Gateway and CONNX are documented in the CONNX doc set;
+      without it those questions get a pointer to the CONNX documentation
+      instead of an answer.

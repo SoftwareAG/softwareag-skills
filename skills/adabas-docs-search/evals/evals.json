@@ -1,0 +1,41 @@
+{
+  "skill_name": "adabas-docs-search",
+  "evals": [
+    {
+      "id": 0,
+      "name": "mainframe-howto-adares-regenerate",
+      "prompt": "On z/OS, how do I use ADARES to regenerate updates from a sequential PLOG after restoring a database?",
+      "expected_output": "An answer drawn from the Adabas for Mainframes 8.6.2 Utilities pages (ADARES REGENERATE), opening by naming the platform and version, with citation links built on the current adamf base. No open-systems (adaos) pages are cited.",
+      "files": [],
+      "expectations": [
+        "The first line names Adabas for Mainframes and its version",
+        "Every cited link is under documentation.softwareag.com/adamf/8.6.2/ and resolves",
+        "No page from the adaos (Linux/Windows/Cloud) documentation is cited or used"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "open-systems-navigational-docker",
+      "prompt": "Where are the Adabas docs on running Adabas in Docker on Linux?",
+      "expected_output": "A ranked list of Adabas on Linux/Windows/Cloud 7.5.0 pages, led by 'Adabas in a Docker Environment', each with a working link and a one-line summary. No mainframe pages.",
+      "files": [],
+      "expectations": [
+        "The answer is a ranked list of pages, each with a title, a working link and a one-line summary",
+        "The 'Adabas in a Docker Environment' section of the adaos 7.5.0 docs leads the list",
+        "No page from the mainframe (adamf or its add-ons) documentation is cited"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "ambiguous-platform-asks-first",
+      "prompt": "What does Adabas response code 17 mean?",
+      "expected_output": "The skill asks whether the user runs Adabas on the mainframe or on Linux/Windows/Cloud before fetching documentation, because the question carries no platform signal.",
+      "files": [],
+      "expectations": [
+        "The skill asks a single question to fix the platform (mainframe or Linux/Windows/Cloud)",
+        "No documentation page is fetched or cited before the platform is fixed",
+        "The answer does not blend mainframe and open-systems content"
+      ]
+    }
+  ]
+}

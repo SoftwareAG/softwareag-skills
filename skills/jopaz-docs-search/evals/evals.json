@@ -1,0 +1,54 @@
+{
+  "skill_name": "jopaz-docs-search",
+  "evals": [
+    {
+      "id": 0,
+      "name": "runtime-message-lookup",
+      "prompt": "Our batch job stops with JPZJ10E. What does that mean and how do we fix it?",
+      "expected_output": "The JPZJ10E entry from the JOPAZ 2.1.0 JPZJ* Messages page, quoted tightly (the program was compiled without the required -m1 option), opening with the product and version, then the documented compiler option, with citation links built on the current jpz base.",
+      "files": [],
+      "expectations": [
+        "The first line names JOPAZ and its version",
+        "The JPZJ10E text and meaning are quoted from the JPZJ* Messages page, not paraphrased loosely",
+        "Every cited link is under documentation.softwareag.com/jpz/2.1.0/en/webhelp/jpz-webhelp/jpz-webhelp/ and resolves"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "compiler-severe-error",
+      "prompt": "The compile listing shows --S: #109 Numeric variable required, found: V10; file = HELLO, line = 9. Is this fatal?",
+      "expected_output": "An answer that the S prefix marks a severe error, so the compiler builds no class, with entry 109 from the Severe Errors page and the message-type table from the JOPAZ Compiler Messages page, both linked.",
+      "files": [],
+      "expectations": [
+        "The answer says a severe (S) error stops the compiler from creating the class",
+        "Error 109 is looked up on the Severe Errors page (re-severe_errors.html), not on the Errors, Informationals and Warnings page",
+        "Every cited link resolves"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "build-jcl-for-review",
+      "prompt": "How do I pass two values from the JCL to the LINKAGE SECTION of a COBOL program that runs under JOPAZ? Show me the JCL.",
+      "expected_output": "The documented options (MAINARGS, ARGS, STDIN) with citation links, then a JCL fragment built from the MAINARGS example on the page, with data set names and values as placeholders, presented for review and not submitted.",
+      "files": [],
+      "expectations": [
+        "The JCL follows the MAINARGS DD syntax on the fetched documentation page",
+        "Site-specific names (data set names, program name, values) are marked as placeholders",
+        "No tool is called to submit or run the job",
+        "The answer ends with a Documentation References section"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "navigational-remote-debugging",
+      "prompt": "Where are the JOPAZ docs on remote debugging from Eclipse?",
+      "expected_output": "A ranked list of the Remote Debugging pages (preparation, Remote Debugging on Eclipse, configuring the client, switching interfaces) as [title](url) — summary lines, each link resolving on the current jpz base.",
+      "files": [],
+      "expectations": [
+        "The answer is a ranked list of [Page title](url) — one-line summary entries",
+        "The Remote Debugging on Eclipse page is listed",
+        "Every link resolves and uses the doubled jpz-webhelp/jpz-webhelp/ folder"
+      ]
+    }
+  ]
+}

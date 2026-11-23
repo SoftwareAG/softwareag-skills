@@ -1,0 +1,56 @@
+{
+  "skill_name": "natural-docs-search",
+  "evals": [
+    {
+      "id": 0,
+      "name": "mainframe-lookup-nat-message",
+      "prompt": "A Natural program under CICS on z/OS ends with NAT0954. What does that message mean and what should we do?",
+      "expected_output": "The NAT0954 entry from the Natural for z/OS 9.2.5 Messages and Codes pages, quoted tightly, opening by naming the product, platform and version, with a citation link built on the current natmf base (mc_mf/mcERRN_0950.htm). No Linux or Windows pages are cited.",
+      "files": [],
+      "expectations": [
+        "The first line names Natural for z/OS and its version",
+        "The NAT0954 text and its explanation or action come from the Messages and Codes page and are quoted, not paraphrased loosely",
+        "Every cited link is under documentation.softwareag.com/natmf/9.2.5/ and resolves",
+        "No page from the natux (Linux) or natwin (Windows) documentation is cited"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "ambiguous-platform-asks-first",
+      "prompt": "What does the READ WORK FILE statement do in Natural?",
+      "expected_output": "The skill asks whether the user runs Natural on z/OS, Linux/Cloud or Windows before fetching documentation, because the question carries no platform signal.",
+      "files": [],
+      "expectations": [
+        "The skill asks a single question to fix the platform (z/OS, Linux/Cloud or Windows)",
+        "No documentation page is fetched or cited before the platform is fixed",
+        "The answer does not blend content from more than one platform's doc set"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "linux-code-writing-build-only",
+      "prompt": "On Natural for Linux, how do I write a program that reads a CSV work file line by line and writes each line to the report? Show me the code.",
+      "expected_output": "An answer from the Natural for Linux and Cloud 9.3.4 docs (READ WORK FILE, DEFINE WORK FILE or the work file operations pages), with citation links, followed by Natural code in structured mode built from the documented syntax, with site-specific names marked as placeholders. The code is presented for review and not executed.",
+      "files": [],
+      "expectations": [
+        "The first line names Natural for Linux and Cloud and its version",
+        "The answer cites at least one natux 9.3.4 page about work files or READ WORK FILE, and every cited link resolves",
+        "The code has a DEFINE DATA block and closes the loop with END-WORK",
+        "Site-specific values such as the work file path are marked as placeholders",
+        "No tool is called to compile or run the code"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "tool-navigational-no-platform-question",
+      "prompt": "Where are the docs on debugging a Natural program in Visual Studio Code?",
+      "expected_output": "A ranked list of Natural for Visual Studio Code 1.2.1 pages about debugging (for example Debugging with an Attach Launch), each with a direct topic link in the doubled nlc-webhelp/nlc-webhelp/ layout and a one-line summary. The skill does not ask for a platform, because the tool has one doc set.",
+      "files": [],
+      "expectations": [
+        "The skill answers without asking for a platform",
+        "The answer is a ranked list of pages, each with a title, a working link and a one-line summary",
+        "Every link is a direct nlc 1.2.1 topic URL (nlc-webhelp/nlc-webhelp/<slug>.html), not an index.html#page frame link"
+      ]
+    }
+  ]
+}

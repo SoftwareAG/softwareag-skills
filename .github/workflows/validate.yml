@@ -1,0 +1,31 @@
+# Check the skills and the plugin marketplace on every push and pull request.
+#
+# scripts/validate-skills.py checks each skill's layout, frontmatter and evals,
+# and that .claude-plugin/marketplace.json names every skill exactly once.
+# shellcheck covers the shell scripts.
+
+name: Validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Validate skills and marketplace
+        run: uv run --script scripts/validate-skills.py
+
+      - name: shellcheck
+        run: shellcheck scripts/*.sh
+
+      - name: Package (dry run)
+        run: bash scripts/package-skills.sh "$RUNNER_TEMP/dist"
